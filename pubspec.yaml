@@ -1,0 +1,28 @@
+name: dart_form_guard
+description: >-
+  Zero-dependency, composable, type-safe schema-based form validation and
+  reactive state management for Dart and Flutter with cross-field rules.
+version: 1.0.0
+homepage: https://github.com/Abubakar022/dart_form_guard
+repository: https://github.com/Abubakar022/dart_form_guard
+issue_tracker: https://github.com/Abubakar022/dart_form_guard/issues
+
+topics:
+  - forms
+  - validation
+  - state-management
+  - schema
+  - flutter
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
