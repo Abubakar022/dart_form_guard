@@ -1,5 +1,5 @@
 import 'package:dart_form_guard/dart_form_guard.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -26,45 +26,44 @@ void main() {
       var fullFormBuilds = 0;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Column(
-              children: [
-                FormGuardBuilder.field<String>(
-                  controller: form,
-                  field: 'email',
-                  builder: (context, state) {
-                    emailBuilds++;
-                    return Text(state.errorMessage ?? 'email-ok');
-                  },
-                ),
-                FormGuardBuilder.field<String>(
-                  controller: form,
-                  field: 'name',
-                  builder: (context, state) {
-                    nameBuilds++;
-                    return Text(state.errorMessage ?? 'name-ok');
-                  },
-                ),
-                FormGuardBuilder.validity(
-                  controller: form,
-                  builder: (context, isValid) {
-                    validityBuilds++;
-                    return ElevatedButton(
-                      onPressed: isValid ? () {} : null,
-                      child: const Text('Submit'),
-                    );
-                  },
-                ),
-                FormGuardBuilder(
-                  controller: form,
-                  builder: (context, ctrl) {
-                    fullFormBuilds++;
-                    return Text('dirty:${ctrl.isDirty}');
-                  },
-                ),
-              ],
-            ),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Column(
+            children: [
+              FormGuardBuilder.field<String>(
+                controller: form,
+                field: 'email',
+                builder: (context, state) {
+                  emailBuilds++;
+                  return Text(state.errorMessage ?? 'email-ok');
+                },
+              ),
+              FormGuardBuilder.field<String>(
+                controller: form,
+                field: 'name',
+                builder: (context, state) {
+                  nameBuilds++;
+                  return Text(state.errorMessage ?? 'name-ok');
+                },
+              ),
+              FormGuardBuilder.validity(
+                controller: form,
+                builder: (context, isValid) {
+                  validityBuilds++;
+                  return GestureDetector(
+                    onTap: isValid ? () {} : null,
+                    child: Text(isValid ? 'Submit-Enabled' : 'Submit-Disabled'),
+                  );
+                },
+              ),
+              FormGuardBuilder(
+                controller: form,
+                builder: (context, ctrl) {
+                  fullFormBuilds++;
+                  return Text('dirty:${ctrl.isDirty}');
+                },
+              ),
+            ],
           ),
         ),
       );
