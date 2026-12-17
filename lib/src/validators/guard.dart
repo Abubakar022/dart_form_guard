@@ -15,8 +15,16 @@ abstract final class Guard {
   // String & General Validators
   // ---------------------------------------------------------------------------
 
-  /// Validates that a value is non-null and non-empty.
-  static GuardValidator<T> required<T>({
+  /// Validates that a `String` is non-null and non-empty.
+  static GuardValidator<String> required({
+    bool trim = true,
+    String code = 'required',
+    String message = 'This field is required.',
+  }) =>
+      RequiredValidator<String>(trim: trim, code: code, message: message);
+
+  /// Validates that a value of any type [T] is non-null and non-empty.
+  static GuardValidator<T> requiredValue<T>({
     bool trim = true,
     String code = 'required',
     String message = 'This field is required.',
