@@ -70,11 +70,11 @@ class _SignUpPageState extends State<SignUpPage> {
           dependsOn: const ['password'],
           validator: Guard.required(message: 'Please confirm your password.')
               .and(
-            Guard.matchesField(
-              () => _form.getValue<String>('password'),
-              label: 'Password',
-            ),
-          ),
+                Guard.matchesField(
+                  () => _form.getValue<String>('password'),
+                  label: 'Password',
+                ),
+              ),
         ),
       },
     );
@@ -203,10 +203,7 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
               if (_status.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                Text(
-                  _status,
-                  style: const TextStyle(color: Color(0xFF15803D)),
-                ),
+                Text(_status, style: const TextStyle(color: Color(0xFF15803D))),
               ],
             ],
           ),

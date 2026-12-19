@@ -34,11 +34,7 @@ class ValidationError {
   final String? field;
 
   /// Returns a copy of this error with the given fields replaced.
-  ValidationError copyWith({
-    String? code,
-    String? message,
-    String? field,
-  }) {
+  ValidationError copyWith({String? code, String? message, String? field}) {
     return ValidationError(
       code: code ?? this.code,
       message: message ?? this.message,

@@ -63,9 +63,8 @@ void main() {
 
   group('GuardValidator combinators', () {
     test('and() short-circuits on first error', () {
-      final v = Guard.required(message: 'Req').and(
-        Guard.minLength(5, message: 'Min 5'),
-      );
+      final v = Guard.required(message: 'Req')
+          .and(Guard.minLength(5, message: 'Min 5'));
 
       expect(v.validate('')?.message, 'Req');
       expect(v.validate('abc')?.message, 'Min 5');
@@ -113,10 +112,7 @@ void main() {
         Guard.minLength(3),
         custom,
       ]);
-      final any = GuardValidator.any([
-        Guard.email(),
-        Guard.url(),
-      ]);
+      final any = GuardValidator.any([Guard.email(), Guard.url()]);
 
       expect(all.validate('admin')?.code, 'reserved');
       expect(all.validate('user'), isNull);

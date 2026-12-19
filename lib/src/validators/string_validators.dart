@@ -242,12 +242,10 @@ class MatchesFieldValidator extends GuardValidator<String> {
   @override
   ValidationError? validate(String? value) {
     if (value != otherValue()) {
-      final fallback =
-          label != null ? 'Must match $label.' : 'Fields do not match.';
-      return ValidationError(
-        code: code,
-        message: message ?? fallback,
-      );
+      final fallback = label != null
+          ? 'Must match $label.'
+          : 'Fields do not match.';
+      return ValidationError(code: code, message: message ?? fallback);
     }
     return null;
   }

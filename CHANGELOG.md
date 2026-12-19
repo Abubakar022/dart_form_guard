@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Formatted all Dart source files with `dart format .` for full pub.dev static analysis compliance.
+
 ## 1.0.0
 
 - Initial release of `dart_form_guard`.

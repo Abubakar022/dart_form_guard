@@ -26,9 +26,9 @@ class FormGuardBuilder extends StatelessWidget {
     super.key,
     required this.controller,
     required Widget Function(BuildContext context, FormGuardController form)
-        builder,
-  })  : _formBuilder = builder,
-        _validityBuilder = null;
+    builder,
+  }) : _formBuilder = builder,
+       _validityBuilder = null;
 
   /// Rebuilds only when the [FieldState] of [field] changes.
   static Widget field<T>({
@@ -51,14 +51,14 @@ class FormGuardBuilder extends StatelessWidget {
     super.key,
     required this.controller,
     required Widget Function(BuildContext context, bool isValid) builder,
-  })  : _validityBuilder = builder,
-        _formBuilder = null;
+  }) : _validityBuilder = builder,
+       _formBuilder = null;
 
   /// The form controller observed by this widget.
   final FormGuardController controller;
   final Widget Function(BuildContext context, bool isValid)? _validityBuilder;
   final Widget Function(BuildContext context, FormGuardController form)?
-      _formBuilder;
+  _formBuilder;
 
   @override
   Widget build(BuildContext context) {

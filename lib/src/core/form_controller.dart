@@ -35,10 +35,7 @@ class FormFieldConfig<T> {
   final List<String> dependsOn;
 
   FieldState<T> _createInitialState() {
-    return FieldState<T>(
-      value: initialValue,
-      initialValue: initialValue,
-    );
+    return FieldState<T>(value: initialValue, initialValue: initialValue);
   }
 
   ValidationError? _validateDynamic(dynamic value, String fieldName) {
@@ -117,14 +114,14 @@ class FormGuardController extends ChangeNotifier {
   FormGuardController({
     required Map<String, FormFieldConfig<dynamic>> fields,
     List<CrossFieldRule> crossValidators = const <CrossFieldRule>[],
-  })  : _configs = Map<String, FormFieldConfig<dynamic>>.unmodifiable(fields),
-        _crossValidators =
-            List<CrossFieldRule>.unmodifiable(crossValidators) {
+  }) : _configs = Map<String, FormFieldConfig<dynamic>>.unmodifiable(fields),
+       _crossValidators = List<CrossFieldRule>.unmodifiable(crossValidators) {
     for (final entry in _configs.entries) {
       final initialState = entry.value._createInitialState();
       _states[entry.key] = initialState;
-      _fieldNotifiers[entry.key] =
-          ValueNotifier<FieldState<dynamic>>(initialState);
+      _fieldNotifiers[entry.key] = ValueNotifier<FieldState<dynamic>>(
+        initialState,
+      );
     }
     _isValidNotifier = ValueNotifier<bool>(_computeOverallValid());
   }

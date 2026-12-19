@@ -27,17 +27,11 @@ class MinNumberValidator extends GuardValidator<num> {
   @override
   ValidationError? validate(num? value) {
     if (value == null) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     final valid = inclusive ? value >= minValue : value > minValue;
     if (!valid) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     return null;
   }
@@ -73,24 +67,17 @@ class MaxNumberValidator extends GuardValidator<num> {
   @override
   ValidationError? validate(num? value) {
     if (value == null) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     final valid = inclusive ? value <= maxValue : value < maxValue;
     if (!valid) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     return null;
   }
 
-  String _defaultMessage() => inclusive
-      ? 'Must be at most $maxValue.'
-      : 'Must be less than $maxValue.';
+  String _defaultMessage() =>
+      inclusive ? 'Must be at most $maxValue.' : 'Must be less than $maxValue.';
 }
 
 /// Validates that a [num] falls within `[minValue, maxValue]`.
@@ -185,17 +172,11 @@ class PositiveNumberValidator extends GuardValidator<num> {
   @override
   ValidationError? validate(num? value) {
     if (value == null) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     final valid = allowZero ? value >= 0 : value > 0;
     if (!valid) {
-      return ValidationError(
-        code: code,
-        message: message ?? _defaultMessage(),
-      );
+      return ValidationError(code: code, message: message ?? _defaultMessage());
     }
     return null;
   }

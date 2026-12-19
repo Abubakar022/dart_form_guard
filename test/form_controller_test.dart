@@ -34,7 +34,10 @@ void main() {
       final form = buildSignupForm();
       addTearDown(form.dispose);
 
-      expect(form.fieldNames, containsAll(['email', 'password', 'confirmPassword']));
+      expect(
+        form.fieldNames,
+        containsAll(['email', 'password', 'confirmPassword']),
+      );
       expect(form.isValid, isFalse);
       expect(form.isDirty, isFalse);
       expect(form.isTouched, isFalse);
@@ -58,25 +61,28 @@ void main() {
       expect(form.errors, isEmpty);
     });
 
-    test('cross-field dependency re-validates confirmPassword only if touched', () {
-      final form = buildSignupForm();
-      addTearDown(form.dispose);
+    test(
+      'cross-field dependency re-validates confirmPassword only if touched',
+      () {
+        final form = buildSignupForm();
+        addTearDown(form.dispose);
 
-      form.setValue('password', 'Strong1!');
-      expect(form.fieldState('confirmPassword').isTouched, isFalse);
-      expect(form.fieldState('confirmPassword').error, isNull);
+        form.setValue('password', 'Strong1!');
+        expect(form.fieldState('confirmPassword').isTouched, isFalse);
+        expect(form.fieldState('confirmPassword').error, isNull);
 
-      form.setValue('confirmPassword', 'Strong1!');
-      expect(form.fieldState('confirmPassword').error, isNull);
+        form.setValue('confirmPassword', 'Strong1!');
+        expect(form.fieldState('confirmPassword').error, isNull);
 
-      // Changing password now invalidates touched confirmPassword
-      form.setValue('password', 'Changed1!');
-      expect(form.fieldState('confirmPassword').error?.code, 'matches_field');
+        // Changing password now invalidates touched confirmPassword
+        form.setValue('password', 'Changed1!');
+        expect(form.fieldState('confirmPassword').error?.code, 'matches_field');
 
-      // Matching again clears the error
-      form.setValue('confirmPassword', 'Changed1!');
-      expect(form.fieldState('confirmPassword').error, isNull);
-    });
+        // Matching again clears the error
+        form.setValue('confirmPassword', 'Changed1!');
+        expect(form.fieldState('confirmPassword').error, isNull);
+      },
+    );
 
     test('CrossFieldRule validates date range across fields', () {
       final start = DateTime(2026, 1, 10);
@@ -141,23 +147,26 @@ void main() {
       expect(form.isTouched, isTrue);
     });
 
-    test('stream emits snapshots and unknown field throws ArgumentError', () async {
-      final form = buildSignupForm();
-      addTearDown(form.dispose);
+    test(
+      'stream emits snapshots and unknown field throws ArgumentError',
+      () async {
+        final form = buildSignupForm();
+        addTearDown(form.dispose);
 
-      final events = <Map<String, FieldState<dynamic>>>[];
-      final sub = form.stream.listen(events.add);
-      addTearDown(sub.cancel);
+        final events = <Map<String, FieldState<dynamic>>>[];
+        final sub = form.stream.listen(events.add);
+        addTearDown(sub.cancel);
 
-      form.setValue('email', 'a@b.com');
-      await Future<void>.delayed(Duration.zero);
-      expect(events, hasLength(1));
-      expect(events.first['email']?.value, 'a@b.com');
+        form.setValue('email', 'a@b.com');
+        await Future<void>.delayed(Duration.zero);
+        expect(events, hasLength(1));
+        expect(events.first['email']?.value, 'a@b.com');
 
-      expect(() => form.fieldState('missing'), throwsArgumentError);
-      expect(() => form.notifierFor('missing'), throwsArgumentError);
-      expect(() => form.setValue('missing', 'x'), throwsArgumentError);
-    });
+        expect(() => form.fieldState('missing'), throwsArgumentError);
+        expect(() => form.notifierFor('missing'), throwsArgumentError);
+        expect(() => form.setValue('missing', 'x'), throwsArgumentError);
+      },
+    );
 
     test('dispose is idempotent and post-dispose calls are safe no-ops', () {
       final form = buildSignupForm();
